@@ -15,8 +15,8 @@ def run():
     Run the crew.
     """
     inputs = {
-        'topic': 'Daily Scrum',
-        'date': datetime.now().strftime("%Y-%m-%d")
+        'topic': 'Jest bug na produkcji. Trzeba znowu się spotkać w ciągu dnia. PM jest bardzo zły, próbuje wymusić na developerach szybkie działanie. Developerzy wiedzą, że nie można wrzucać hotfixów w piątek o 17:00 ale PM chce wymusić działanie.',
+        'date': datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     }
 
     try:

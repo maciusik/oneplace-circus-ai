@@ -38,16 +38,7 @@ class OneplaceCircusAi():
             config=self.agents_config['kacper'], 
             verbose=True
         )
-        
-    @agent
-    def translator(self) -> Agent:
-        return Agent(
-            config=self.agents_config['translator'], 
-            verbose=True
-        )
-        
-        
-        
+
 
     @task
     def story_herflik_task(self) -> Task:
@@ -74,12 +65,6 @@ class OneplaceCircusAi():
     def comedy_scene_task(self) -> Task:
         return Task(
             config=self.tasks_config['comedy_scene_task'], 
-        )
-
-    @task
-    def language_translator_task(self) -> Task:
-        return Task(
-            config=self.tasks_config['language_translator_task'], 
         )
 
     @crew

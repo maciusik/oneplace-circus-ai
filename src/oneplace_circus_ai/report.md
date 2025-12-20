@@ -1,49 +1,32 @@
-**Kacper’s internal monologue after the brutal daily scrum**
+**Wewnętrzny monolog Kacpra**  
 
----
+— *„Słuchaj, znowu ten sam scenariusz, który pamiętam z kilku poprzednich incydentów: produkcja się wali, PM krzyczy, a my, jako zespół, stoimy przy naszym niepisanym kodeksie – nie robimy hotfixów w piątek po 17:00. Nie mogę pozwolić, żeby emocje wzięły górę nad rozsądkiem, więc najpierw muszę odetchnąć i przypomnieć sobie, dlaczego ta zasada istnieje. W czwartek wieczorem wypuszczenie nieprzetestowanego kodu jest jak gra w rosyjską ruletkę – ryzyko regresu rośnie wykładniczo, a konsekwencje widzą wszyscy, nie tylko my.”*  
 
-**Immediate reaction:**  
-The PM’s tone is brutal, but it’s clear what he expects: concrete delivery, no excuses, deadlines met. I’m at risk of being moved to a lower‑priority task if I don’t produce the UI wireframes by 10 a.m. I need a laser‑focused plan that aligns with the sprint goal and satisfies the PM’s demands.
+— *„Pierwszy krok – zebrać fakty. Muszę jak najszybciej dowiedzieć się, co dokładnie zaiskało w produkcji. Czy to jedynie kosmetyczny błąd UI, który nie wpływa na przepływ danych, czy krytyczny problem, który powoduje utratę rekordów albo narusza SLA? Trzeba przejrzeć logi, alerty w monitoringu i ewentualne raporty od supportu. W razie wątpliwości, przedstawię to Adrianowi, żebyśmy mieli wspólną, obiektywną ocenę.”*  
 
-**1. Clarify the deliverable**  
-- The PM wants *final specs* for the UI redesign, not “polishing.”  
-- I interpret “final specs” as:  
-  - **High‑level wireframes** (5–7 screens) that show the new visual hierarchy.  
-  - **Component list** with approved design‑system tokens and style guidelines.  
-  - **Interaction notes** (hover states, transitions) that integrate with the authentication module.  
+— *„Druga sprawa – przemyśleć alternatywy. Zależnie od stopnia krytyczności, mamy kilka opcji:  
+1️⃣ **Rolback** do ostatniej stabilnej wersji – najbezpieczniejszy ruch, jeżeli rollback jest szybki i nie wpłynie na klientów.  
+2️⃣ **Feature flag** – tymczasowe wyłączenie nowej funkcjonalności, którą podejrzewamy o przyczynę błędu. To nie wymaga deployu kodu, a może natychmiast złagodzić problem.  
+3️⃣ **Hotfix** przygotowany natychmiast, ale testowany w środowisku staging i wdrożony dopiero w poniedziałek rano, kiedy cała ekipa jest dostępna i możemy szybko reagować na ewentualne niepowodzenia.  
+4️⃣ **Awaryjne wyłączenie usługi** (jeśli błąd jest naprawdę katastrofalny), z równoczesnym komunikacją do klientów i zespołów wsparcia.”*  
 
-**2. Immediate action items**  
+— *„Kolejny punkt – komunikacja z PM. Muszę wziąć głos, ale w sposób konstruktywny: ‘Rozumiemy presję i pilność sytuacji, ale wprowadzanie zmian w piątek po 17:00 niesie ze sobą wysokie ryzyko regresu, które może pogorszyć sytuację i wydłużyć przestój.’ Następnie przedstawię dwie lub trzy możliwe drogi działania, jasno wymieniając ryzyka i korzyści każdej z nich. To daje PM wrażenie, że nie uciekamy od problemu, a po prostu działamy zgodnie z najlepszymi praktykami.”*  
 
-| Time | Action | Reason |
-|------|--------|--------|
-| 0–15 min | Pull the latest approved component set from the design system repo. | Ensures I’m using the right tokens and styles; no re‑work later. |
-| 15–30 min | Sketch the core login flow (landing → login → 2FA → dashboard) in Figma. | Keeps the wireframe focused on the authentication module Adrian is fixing. |
-| 30–45 min | Add visual hierarchy cues (color, typography, spacing) that reflect the brand guidelines. | Addresses the “polishing” issue without losing time. |
-| 45–60 min | Generate an export PDF + a shared Figma link. | Gives the PM an instant view; I can claim “finished by 10 a.m.” |
-| 60–70 min | Draft a quick update message to the PM: “Wireframes ready; please review by 9:45. I’ll adjust if needed.” | Keeps the PM informed and shows proactive communication. |
-| 70–80 min | Draft a short note to Adrian: “I’ve shared the login flow. If you need any UI elements for your API integration, let me know.” | Ensures both tasks are aligned and I’m not blocking him. |
-| 80–90 min | Send a final message: “Wireframes and component list uploaded. All set for 10 a.m. delivery.” | Meets the PM’s 10 a.m. deadline and closes the loop. |
+— *„Trzeba też zorganizować krótkie spotkanie – 15‑minutowy call jeszcze dzisiaj, aby przedyskutować plan. Zaproponuję konkretny termin i agendę:  
+1. Szybka prezentacja przyczyn (logi, monitoring).  
+2. Ocena krytyczności.  
+3. Przegląd dostępnych opcji (rollback, flagi, hotfix w poniedziałek).  
+4. Decyzja i przydzielenie zadań.”*  
 
-**3. Buffer for unforeseen blockers**  
-- If a design token is missing, immediately ping the design‑system owner via Slack; we have a 15‑minute on‑call channel.  
-- If the PM requests a quick tweak, I’ll limit changes to a single screen and note the impact on sprint scope.  
-- If I hit a personal blocker (e.g., a missing icon), I’ll switch to a placeholder and annotate the Figma file so the PM knows the change is pending.
+— *„Jednocześnie muszę współpracować z Adrianem. On już zebrał wstępne informacje, a ja mogę podać techniczne szczegóły: które flagi możemy przełączyć, jak szybko zrobić rollback, które testy w stagingu musimy wykonać. Razem przygotujemy krótką checklistę:  
+- Weryfikacja wersji produkcyjnej.  
+- Przygotowanie skryptu rollbacku.  
+- Konfiguracja tymczasowej flagi.  
+- Testy regresyjne w stagingu (przynajmniej smoke testy).  
+- Plan awaryjny w razie niepowodzenia wdrożenia.”*  
 
-**4. Communication strategy**  
-- Keep messages brief and factual; the PM wants concrete updates.  
-- Use “I” statements to show ownership (“I’ve delivered the wireframes; I’ll adjust if required”).  
-- Avoid defensive language; the PM is not open to excuses.  
-- Keep Adrian in the loop about UI changes that might affect his API calls (e.g., the placement of the “login” button).
+— *„W tle mam jeszcze Herflika. Wiecie, że on zawsze podsuwa 'szybkie rozwiązania' bez zrozumienia ryzyka. Muszę go trzymać z dala od tej dyskusji, bo jego wkład może jedynie wprowadzić zamieszanie. Lepiej, żeby przygotował coś przydatnego na później, kiedy sytuacja będzie już opanowana, a nie teraz, kiedy każdy ruch jest krytyczny.”*  
 
-**5. Post‑delivery mindset**  
-- Once the wireframes are delivered, I’ll shift focus to QA on the UI components, ensuring they render correctly across browsers.  
-- I’ll review the design system documentation for any new tokens introduced, so future work is smoother.  
-- I’ll prepare a brief hand‑off note for the QA team to expedite testing.
+— *„Na koniec, po rozwiązaniu incydentu, musimy udokumentować całą przygodę: opis przyczyny, podjęte decyzje, dlaczego nie wdrożyliśmy hotfixu w piątek, jakie były konsekwencje (lub ich brak), oraz wnioski na przyszłość. To nie tylko transparentność wobec PM, ale i budowanie kultury, w której decyzje oparte są na danych, a nie na presji.”*  
 
-**6. Personal management**  
-- I’ll log all time spent in the tracker to avoid late‑night overtime accusations.  
-- I’ll keep a concise note in the sprint board: “UI wireframes delivered – 10 a.m. deadline met.”  
-- If the PM still wants more “polishing,” I’ll politely request clarification on what constitutes a “final spec” to avoid re‑work.
-
-**Conclusion**  
-I’m ready to deliver the UI wireframes, align with Adrian’s authentication work, and keep the PM satisfied. No excuses, just a clear, step‑by‑step plan that meets the 10 a.m. deadline and demonstrates accountability.
+— *„Podsumowując, mój plan: zachować spokój, zebrać twarde dane, zaproponować bezpieczne alternatywy, jasno przedstawić ryzyka PM‑owi, zorganizować krótkie spotkanie z Adrianem i zespołem, trzymać Herflika na dystansie i po incydencie udokumentować wszystko. W ten sposób chronimy zarówno system, jak i reputację zespołu.”*
