@@ -1,32 +1,19 @@
-**Wewnętrzny monolog Kacpra**  
+---
 
-— *„Słuchaj, znowu ten sam scenariusz, który pamiętam z kilku poprzednich incydentów: produkcja się wali, PM krzyczy, a my, jako zespół, stoimy przy naszym niepisanym kodeksie – nie robimy hotfixów w piątek po 17:00. Nie mogę pozwolić, żeby emocje wzięły górę nad rozsądkiem, więc najpierw muszę odetchnąć i przypomnieć sobie, dlaczego ta zasada istnieje. W czwartek wieczorem wypuszczenie nieprzetestowanego kodu jest jak gra w rosyjską ruletkę – ryzyko regresu rośnie wykładniczo, a konsekwencje widzą wszyscy, nie tylko my.”*  
+**Kacper – internal monologue, pre‑meeting, before stepping into the emergency huddle**
 
-— *„Pierwszy krok – zebrać fakty. Muszę jak najszybciej dowiedzieć się, co dokładnie zaiskało w produkcji. Czy to jedynie kosmetyczny błąd UI, który nie wpływa na przepływ danych, czy krytyczny problem, który powoduje utratę rekordów albo narusza SLA? Trzeba przejrzeć logi, alerty w monitoringu i ewentualne raporty od supportu. W razie wątpliwości, przedstawię to Adrianowi, żebyśmy mieli wspólną, obiektywną ocenę.”*  
+*The screen is blinking red – a production alert that’s already half an hour old. The PM is pacing in the doorway, a frown so deep it looks like a trench. The bug has made it to the live environment and the whole team is on edge. I know this is the classic Herflik scenario – push a hotfix at 5 pm on a Friday, ignore the regression checklist, and hope for the best. That’s exactly what he keeps saying. I hate it. The last time he tried something like that, the deployment crashed during the nightly sync and the whole week’s work was thrown into chaos. I can feel the same pressure building. I’ve had to smile for the moment, but the annoyance is mounting.*
 
-— *„Druga sprawa – przemyśleć alternatywy. Zależnie od stopnia krytyczności, mamy kilka opcji:  
-1️⃣ **Rolback** do ostatniej stabilnej wersji – najbezpieczniejszy ruch, jeżeli rollback jest szybki i nie wpłynie na klientów.  
-2️⃣ **Feature flag** – tymczasowe wyłączenie nowej funkcjonalności, którą podejrzewamy o przyczynę błędu. To nie wymaga deployu kodu, a może natychmiast złagodzić problem.  
-3️⃣ **Hotfix** przygotowany natychmiast, ale testowany w środowisku staging i wdrożony dopiero w poniedziałek rano, kiedy cała ekipa jest dostępna i możemy szybko reagować na ewentualne niepowodzenia.  
-4️⃣ **Awaryjne wyłączenie usługi** (jeśli błąd jest naprawdę katastrofalny), z równoczesnym komunikacją do klientów i zespołów wsparcia.”*  
+*I’ve got Adrian sitting at the other end of the room, his face already set to “I’m going to calm the PM.” He’s been on his own too – the same Herflik pressure. He doesn’t want to pull us into a corner either. The PM is demanding an immediate fix. He wants the hotfix done right now, with no testing. I know that is not feasible, but I also know I can’t give the PM what he wants and risk another catastrophe. I need to be firm, but diplomatic. I can’t let Herflik’s reckless ideas seep into this plan. I will keep them out. I’ll talk about the safety of the release process. I’ll keep the team calm. And I’ll do it in a way that doesn’t scream “I’m going to the upper management” – I’m a good dev, I know how to handle this. I’ll let him know that if we rush this we’ll break something else, and that’s what Herflik always ends up doing.*
 
-— *„Kolejny punkt – komunikacja z PM. Muszę wziąć głos, ale w sposób konstruktywny: ‘Rozumiemy presję i pilność sytuacji, ale wprowadzanie zmian w piątek po 17:00 niesie ze sobą wysokie ryzyko regresu, które może pogorszyć sytuację i wydłużyć przestój.’ Następnie przedstawię dwie lub trzy możliwe drogi działania, jasno wymieniając ryzyka i korzyści każdej z nich. To daje PM wrażenie, że nie uciekamy od problemu, a po prostu działamy zgodnie z najlepszymi praktykami.”*  
+*Adrian whispers a quick “Keep it short, keep it clear” and I nod. I’m not going to start with a critique of Herflik because that’s not the point. I’ll just be a clear, calm communicator.*
 
-— *„Trzeba też zorganizować krótkie spotkanie – 15‑minutowy call jeszcze dzisiaj, aby przedyskutować plan. Zaproponuję konkretny termin i agendę:  
-1. Szybka prezentacja przyczyn (logi, monitoring).  
-2. Ocena krytyczności.  
-3. Przegląd dostępnych opcji (rollback, flagi, hotfix w poniedziałek).  
-4. Decyzja i przydzielenie zadań.”*  
+---
 
-— *„Jednocześnie muszę współpracować z Adrianem. On już zebrał wstępne informacje, a ja mogę podać techniczne szczegóły: które flagi możemy przełączyć, jak szybko zrobić rollback, które testy w stagingu musimy wykonać. Razem przygotujemy krótką checklistę:  
-- Weryfikacja wersji produkcyjnej.  
-- Przygotowanie skryptu rollbacku.  
-- Konfiguracja tymczasowej flagi.  
-- Testy regresyjne w stagingu (przynajmniej smoke testy).  
-- Plan awaryjny w razie niepowodzenia wdrożenia.”*  
+**My internal script (what I will say, what I will think while saying it):**
 
-— *„W tle mam jeszcze Herflika. Wiecie, że on zawsze podsuwa 'szybkie rozwiązania' bez zrozumienia ryzyka. Muszę go trzymać z dala od tej dyskusji, bo jego wkład może jedynie wprowadzić zamieszanie. Lepiej, żeby przygotował coś przydatnego na później, kiedy sytuacja będzie już opanowana, a nie teraz, kiedy każdy ruch jest krytyczny.”*  
+> *“I understand the urgency, but pushing a hotfix at 5 pm on a Friday isn’t the safest route. We have a proven deployment cadence that’s been working for us. Rushing a fix without the proper regression tests could bring up more issues. We’ll need to run a quick regression and verify the environment is stable. I suggest we schedule a 15‑minute sync with Ops right now – that way we can align the rollout plan and make sure everything is documented. I’ll keep you posted on any blockers. We’re committed to resolving this as fast as possible, but we have to keep it reliable.”*
 
-— *„Na koniec, po rozwiązaniu incydentu, musimy udokumentować całą przygodę: opis przyczyny, podjęte decyzje, dlaczego nie wdrożyliśmy hotfixu w piątek, jakie były konsekwencje (lub ich brak), oraz wnioski na przyszłość. To nie tylko transparentność wobec PM, ale i budowanie kultury, w której decyzje oparte są na danych, a nie na presji.”*  
+*The PM will still be fuming, but at least the pressure is redirected. If he pushes for a midnight release, I will calmly say that we can’t deviate from the scheduled release window. I will point out that Herflik’s idea of a last‑minute hotfix is a risk we can’t afford. We can do a quick test build, maybe an in‑house staging, and if the test passes we can proceed. If not, we have a contingency plan. I’ll make sure the team is not pulling a “quick fix” that could blow up the environment again. That’s what Herflik always wants – a quick solution. I hate that mindset. I’m going to keep the process disciplined. I’ll not let the PM, nor Herflik, force us into a disaster.”
 
-— *„Podsumowując, mój plan: zachować spokój, zebrać twarde dane, zaproponować bezpieczne alternatywy, jasno przedstawić ryzyka PM‑owi, zorganizować krótkie spotkanie z Adrianem i zespołem, trzymać Herflika na dystansie i po incydencie udokumentować wszystko. W ten sposób chronimy zarówno system, jak i reputację zespołu.”*
+*I’m not going to let the frustration get in the way. The team will know what’s happening. I’ll keep the tone calm and professional. Adrian will nod to me, “Good. Keep the pressure at a level we can manage.” I’ll breathe. This is not about Herflik. This is about keeping the ship steady in a storm. And that is my job.*

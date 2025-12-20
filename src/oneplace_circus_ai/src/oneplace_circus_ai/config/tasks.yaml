@@ -13,7 +13,8 @@ story_adrian_task:
     Użyj scenariusza i rozpocznij rozmowę.
     Pamiętaj o temacie: {topic}.
   expected_output: >
-    Wewnętrzny monolog Adriana.
+    Wewnętrzny monolog Adriana jak bardzo nie lubi Herflika i jego bezmyślnych pomysłów. 
+    Niechce PM straszyć, że pójdzie do przełożonego, ale ciągle próuje dać PMowi do zrozumienia, że to zrobi.
   agent: adrian
 
 story_kacper_task:
@@ -21,7 +22,7 @@ story_kacper_task:
     Użyj scenariusza i rozpocznij rozmowę.
     Pamiętaj o temacie: {topic}.
   expected_output: >
-    Wewnętrzny monolog Kacpra.
+    Wewnętrzny monolog Kacpra jak bardzo nie lubi Herflika i jego bezmyślnych pomysłów.
   agent: kacper
 
 comedy_scene_task:
@@ -32,8 +33,8 @@ comedy_scene_task:
     - Scena musi być napisana jak scenariusz z imionami postaci.
     - Postacie: Herflik, Adrian, Kacper.
     - Herflik musi używać poprawności korporacyjnej i wywierać presję.
-    - Adrian i Kacper muszą stawiać opór, używając humoru i sarkazmu.
-    - Uwzględnij co najmniej jeden konflikt dotyczący deadline'ów oraz zakazanych szkoleń. 
+    - Adrian i Kacper muszą stawiać opór, używając humoru i sarkazmu. Mają niechęć do wykonywania zadań jakie im zleca Herflik.
+    - Uwzględnij co najmniej jeden konflikt dotyczący deadline'ów oraz zakazanych szkoleń (np. Code europe) 
     - Temat: {topic}.
   expected_output: >
     Komediowa scena dialogowa pokazująca interakcje wszystkich postaci.
