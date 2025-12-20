@@ -16,7 +16,27 @@ def run():
     """
     inputs = {
         'topic': '''
-       Historia w stylu Star Wars: Herflik jako bezwzględny dowódca Imperium, Buc jako chaotyczny Imperator, a Adrian i Kacper jako rebelianci próbujący zniszczyć Gwiazdę Śmierci, którą jest Oneplace
+        W Boże Ciało Buc postanowił skorzystać z mobilnej wersji Oneplace.
+        Problem polegał na tym, że aplikacja nie działała — a Buc zdążył już osiągnąć około 1,5 promila.
+        
+        Po kilku nieudanych próbach „kliknięcia w to coś na tym małym ekranie” Buc zawiadomił Herflika.
+        Rozmowa była krótka, chaotyczna i pełna dygresji o rybach, ale przekaz był jasny: „TO MA DZIAŁAĆ. TERAZ.”
+        
+        Herflik, bez chwili refleksji, bardzo brutalnie przekazał informację Adrianowi, jasno dając do zrozumienia, że:
+        
+        aplikacja musi zostać natychmiast naprawiona,
+        
+        brak działania w dzień wolny nie jest żadnym argumentem,
+        
+        a ewentualne konsekwencje „zostaną omówione twarzą w twarz”.
+        
+        Problem w tym, że Adrian nie miał przy sobie komputera.
+        
+        Rozpoczął się wyścig z czasem.
+        W miarę upływu minut proporcjonalnie rosło stężenie alkoholu we krwi Buca oraz jego poziom frustracji.
+        Telefony do Herflika stawały się coraz częstsze, coraz mniej zrozumiałe i coraz bardziej agresywne — każdy z nich sprowadzał się do jednego pytania:
+        
+        „No i co? Działa już czy jeszcze nie?”
         
         ''',
         'date': datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
