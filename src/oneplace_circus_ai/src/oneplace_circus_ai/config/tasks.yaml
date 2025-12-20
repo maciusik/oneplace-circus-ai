@@ -31,9 +31,9 @@ comedy_scene_task:
     Zasady:
     - Scena musi być napisana jak scenariusz z imionami postaci.
     - Postacie: Herflik, Adrian, Kacper.
-    - Herflik musi używać korporacyjnego żargonu i wywierać presję.
+    - Herflik musi używać poprawności korporacyjnej i wywierać presję.
     - Adrian i Kacper muszą stawiać opór, używając humoru i sarkazmu.
-    - Uwzględnij co najmniej jeden konflikt dotyczący deadline’ów oraz zakazanych szkoleń.
+    - Uwzględnij co najmniej jeden konflikt dotyczący deadline'ów oraz zakazanych szkoleń. 
     - Temat: {topic}.
   expected_output: >
     Komediowa scena dialogowa pokazująca interakcje wszystkich postaci.
