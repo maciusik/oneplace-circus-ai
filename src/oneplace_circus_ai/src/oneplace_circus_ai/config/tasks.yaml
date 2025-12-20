@@ -45,4 +45,4 @@ comedy_scene_task:
     - story_herflik_task
     - story_kacper_task
     - story_adrian_task
-  output_file: scenes/comedy_scene-{date}.txt
+  output_file: scenes/comedy_scene-{date}.md
