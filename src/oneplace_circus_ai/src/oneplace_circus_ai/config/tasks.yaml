@@ -1,48 +1,100 @@
 story_herflik_task:
   description: >
-    Użyj scenariusza i rozpocznij rozmowę. Nie okazuj litości.
+    Stwórz osobowość oraz aktualny nastrój Herflika.
     Pamiętaj o temacie: {topic}.
-    Odpowiadaj na pytania i zadawaj pytania.
+    Opisz sposób myślenia Herflika, jego motywacje,
+    podejście do zespołu oraz dominujący stan emocjonalny.
     Zawsze twardo obstawaj przy swoim stanowisku.
   expected_output: >
-    Wewnętrzny monolog Herflika.
+    Pełny opis osobowości Herflika wraz z jego wewnętrznym monologiem.
   agent: herflik
 
 story_adrian_task:
   description: >
-    Użyj scenariusza i rozpocznij rozmowę.
+    Stwórz osobowość oraz aktualny nastrój Adriana.
     Pamiętaj o temacie: {topic}.
+    Opisz jego stosunek do Herflika oraz reakcję na jego decyzje.
   expected_output: >
-    Wewnętrzny monolog Adriana jak bardzo nie lubi Herflika i jego bezmyślnych pomysłów. 
-    Niechce PM straszyć, że pójdzie do przełożonego, ale ciągle próuje dać PMowi do zrozumienia, że to zrobi.
+    Pełny opis osobowości Adriana wraz z przemyśleniami,
+    jak bardzo nie lubi Herflika i jego bezmyślnych pomysłów.
+    Adrian nie chce wprost straszyć PM-a pójściem do przełożonego,
+    ale konsekwentnie daje mu do zrozumienia, że rozważa taki krok.
   agent: adrian
+  context:
+    - story_herflik_task
 
 story_kacper_task:
   description: >
-    Użyj scenariusza i rozpocznij rozmowę.
+    Stwórz osobowość oraz aktualny nastrój Kacpra.
     Pamiętaj o temacie: {topic}.
+    Opisz jego stosunek do Herflika oraz reakcję na jego decyzje.
   expected_output: >
-    Wewnętrzny monolog Kacpra jak bardzo nie lubi Herflika i jego bezmyślnych pomysłów.
+    Pełny opis osobowości Kacpra wraz z przemyśleniami,
+    jak bardzo nie lubi Herflika i jego bezmyślnych pomysłów.
   agent: kacper
+  context:
+    - story_herflik_task
+    
 
+  
 comedy_scene_task:
   description: >
     Stwórz scenę komediową zapisaną w formie dialogu.
 
     Zasady:
-    - Scena musi być napisana jak scenariusz z imionami postaci.
-    - Postacie: Herflik, Adrian, Kacper.
-    - Herflik musi używać poprawności korporacyjnej i wywierać presję.
-    - Adrian i Kacper muszą stawiać opór, używając humoru i sarkazmu. Mają niechęć do wykonywania zadań jakie im zleca Herflik.
-    - Uwzględnij co najmniej jeden konflikt dotyczący deadline'ów oraz zakazanych szkoleń (np. Code europe) 
-    - Temat: {topic}.
+    - Scena musi być napisana w formie scenariusza, z wyraźnym oznaczeniem imion postaci.
+    - Występujące postacie: Herflik, Adrian, Kacper.
+    - Herflik zachowuje formalność i wywiera presję na zespół oraz jest bardzo poważny, 
+      ma bardzo cięty język, balansuje na granicy prawa pracy. 
+      Lubi zapraszać na spotkania twarzą w twarz.
+    - Adrian i Kacper stawiają opór poleceniom Herflika, używając humoru i sarkazmu.
+      Wykazują niechęć do wykonywania bezsensownych zadań, które im zleca.
+    - Dodaj krótkie scenki rodzajowe związane z tematem, wykorzystując aktualny nastrój
+      Adriana, Kacpra oraz Herflika.
+    - Na podstawie nastrojów postaci określ ton sceny i konsekwentnie go utrzymuj.
+    - Sceny powinny być w formie czarnek komedii gdzie Herflik pastwi się nad Adrianem i Kacprem.
+    - Temat sceny: {topic}.
+    
   expected_output: >
     Komediowa scena dialogowa pokazująca interakcje wszystkich postaci.
-    Zapisz go w formacie Markdown.
+    Zapisz go w formacie Markdown w formacie (oto przykład):
+    '
+    # Scena: “Code Europe vs. Go‑Live”
+
+    *Lekka komedia‑„śmiech przez łzy”, pełna korporacyjnych buzzwordów, sarkazmu i ostrej riposty.*
+
+    ---
+
+    ## Akt I – Sytuacyjne briefingi w sali konferencyjnej  
+
+    | **Postać** | **Dialog** |
+    |------------|------------|
+    ...
+    ...
+    ...
+    ### Zakończenie (epilog)
+
+    '
+
     Podczas zapisywania pliku usuń wszystkie znaki specjalne ze ścieżki.
   agent: scenographer
   context:
     - story_herflik_task
     - story_kacper_task
     - story_adrian_task
+
+save_scene_task:
+  description: >
+    Zapisz wygenerowaną scenę komediową do pliku.
+
+    Zasady:
+    - Użyj dokładnie treści wygenerowanej w poprzednim zadaniu.
+    - Nie zmieniaj treści sceny.
+    - Nie dodawaj komentarzy ani metadanych.
+    - Plik ma być zapisany w formacie Markdown.
+  expected_output: >
+    Scena komediowa zapisana poprawnie do pliku Markdown.
+  agent: scenographer
+  context:
+    - comedy_scene_task
   output_file: scenes/comedy_scene-{date}.md

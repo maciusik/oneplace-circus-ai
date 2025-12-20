@@ -67,6 +67,13 @@ class OneplaceCircusAi():
             config=self.tasks_config['comedy_scene_task'], 
         )
 
+    @task
+    def save_scene_task(self) -> Task:
+        return Task(
+            config=self.tasks_config['save_scene_task'], 
+        )
+
+
     @crew
     def crew(self) -> Crew:
         """Creates the OneplaceCircusAi crew"""

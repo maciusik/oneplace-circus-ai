@@ -15,7 +15,7 @@ def run():
     Run the crew.
     """
     inputs = {
-        'topic': 'Jest bug na produkcji. Trzeba znowu się spotkać w ciągu dnia. PM jest bardzo zły, próbuje wymusić na developerach szybkie działanie. Developerzy wiedzą, że nie można wrzucać hotfixów w piątek o 17:00 ale PM chce wymusić działanie.',
+        'topic': 'Koledzy Adrian i Kacper proszą o wyjście PM Herflika na Code Europe konfernecję IT, ale dokładnie w tym samym czasie jest go live bardzo ważnej zmiany w aplikacji Oneplace. Herflik robi wszystko, zeby kolegów nie puścić na Code Europe. Dla niego najważniejszy jest go live',
         'date': datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     }
 
