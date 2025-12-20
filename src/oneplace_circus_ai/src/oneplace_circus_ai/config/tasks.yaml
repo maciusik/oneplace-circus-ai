@@ -1,0 +1,58 @@
+# scenographer_task:
+#   description: >
+#     Create a scenario based on {topic} for a conversation between the agents Herflik, Adrian, and Kacper.
+#   expected_output: >
+#     Generate a scenario that will later be used to create a conversation between the agents.
+#   agent: scenographer
+
+story_herflik_task:
+  description: >
+    Use the scenario and start the conversation. Show no mercy. Remember {topic}. Answer questions and ask questions. Always stand your ground.
+  expected_output: >
+    Herflik's internal monologue.
+  agent: herflik
+
+story_adrian_task:
+  description: >
+    Use the scenario and start the conversation. Remember {topic}. 
+  expected_output: >
+    Adrian's internal monologue.
+  agent: adrian
+
+
+story_kacper_task:
+  description: >
+    Use the scenario and start the conversation. Remember {topic}. 
+  expected_output: >
+    Kacper's internal monologue.
+  agent: kacper
+
+
+comedy_scene_task:
+  description: >
+    Create a comedy scene written as a dialogue.
+    Rules:
+    - The scene must be written as a script with character names.
+    - Characters: Herflik, Adrian, Kacper.
+    - Herflik must use corporate jargon and apply pressure.
+    - Adrian and Kacper must resist using humor and sarcasm.
+    - Include at least one conflict about deadlines and forbidden trainings.
+    - The topic is: {topic}.
+  expected_output: >
+    A comedic dialogue scene showing interactions between all characters.
+  agent: scenographer
+  context: 
+    - story_herflik_task
+    - story_kacper_task
+    - story_adrian_task
+
+
+language_translator_task:
+  description: >
+    Translate all conversation. from output. 
+  expected_output: >
+    Translate all output to polish and save as a markdown. When you try save the file remove all special characters from path.
+  output_file: scenes/comedy_scene-{date}.txt
+  context: 
+    - comedy_scene_task
+  agent: translator

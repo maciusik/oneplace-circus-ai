@@ -1,0 +1,31 @@
+[project]
+name = "oneplace_circus_ai"
+version = "0.1.0"
+description = "oneplace-circus-ai using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "apscheduler>=3.11.1",
+    "crewai[tools]==1.7.1",
+    "email-validator>=2.3.0",
+    "fastapi>=0.125.0",
+    "fastapi-sso>=0.17.0",
+    "httpx>=0.28.1",
+    "litellm>=1.75.3",
+    "uvicorn>=0.38.0",
+]
+
+[project.scripts]
+oneplace_circus_ai = "oneplace_circus_ai.main:run"
+run_crew = "oneplace_circus_ai.main:run"
+train = "oneplace_circus_ai.main:train"
+replay = "oneplace_circus_ai.main:replay"
+test = "oneplace_circus_ai.main:test"
+run_with_trigger = "oneplace_circus_ai.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
