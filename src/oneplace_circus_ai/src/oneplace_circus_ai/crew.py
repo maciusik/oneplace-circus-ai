@@ -19,6 +19,13 @@ class OneplaceCircusAi():
         )
 
     @agent
+    def buc(self) -> Agent:
+        return Agent(
+            config=self.agents_config['buc'], 
+            verbose=True
+        )
+
+    @agent
     def herflik(self) -> Agent:
         return Agent(
             config=self.agents_config['herflik'], 
@@ -41,36 +48,40 @@ class OneplaceCircusAi():
 
 
     @task
+    def story_buc_task(self) -> Task:
+        return Task(
+            config=self.tasks_config['story_buc_task']
+        )
+
+
+    @task
     def story_herflik_task(self) -> Task:
         return Task(
-            config=self.tasks_config['story_herflik_task'], 
-            output_file='report.md'
+            config=self.tasks_config['story_herflik_task']
         )
 
     @task
     def story_adrian_task(self) -> Task:
         return Task(
-            config=self.tasks_config['story_adrian_task'], 
-            output_file='report.md'
+            config=self.tasks_config['story_adrian_task']
         )
     
     @task
     def story_kacper_task(self) -> Task:
         return Task(
-            config=self.tasks_config['story_kacper_task'], 
-            output_file='report.md'
+            config=self.tasks_config['story_kacper_task']
        )
         
     @task
     def comedy_scene_task(self) -> Task:
         return Task(
-            config=self.tasks_config['comedy_scene_task'], 
+            config=self.tasks_config['comedy_scene_task']
         )
 
     @task
     def save_scene_task(self) -> Task:
         return Task(
-            config=self.tasks_config['save_scene_task'], 
+            config=self.tasks_config['save_scene_task']
         )
 
 

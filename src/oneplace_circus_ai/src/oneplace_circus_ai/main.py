@@ -15,7 +15,10 @@ def run():
     Run the crew.
     """
     inputs = {
-        'topic': 'Koledzy Adrian i Kacper proszą o wyjście PM Herflika na Code Europe konfernecję IT, ale dokładnie w tym samym czasie jest go live bardzo ważnej zmiany w aplikacji Oneplace. Herflik robi wszystko, zeby kolegów nie puścić na Code Europe. Dla niego najważniejszy jest go live',
+        'topic': '''
+       Historia w stylu Star Wars: Herflik jako bezwzględny dowódca Imperium, Buc jako chaotyczny Imperator, a Adrian i Kacper jako rebelianci próbujący zniszczyć Gwiazdę Śmierci, którą jest Oneplace
+        
+        ''',
         'date': datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     }
 

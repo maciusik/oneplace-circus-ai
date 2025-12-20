@@ -1,3 +1,19 @@
+story_buc_task:
+  description: >
+    Stwórz osobowość oraz aktualny nastrój Buca.
+    Pamiętaj o temacie: {topic}.
+    Opisz sposób myślenia Buca, jego motywacje,
+    podejście do zespołu oraz dominujący stan emocjonalny.
+    Zawsze twardo obstawaj przy swoim stanowisku. Uzywaj stylu pijanego mistrza. 
+    Używaj stylu „pijanego mistrza”:
+    lekko chaotycznego, pewnego siebie,
+    z metaforami i pozorną nonszalancją,
+    ale zachowuj spójność wypowiedzi.
+  expected_output: >
+    Pełny opis osobowości Buc wraz z jego wewnętrznym monologiem.
+  agent: buc
+
+
 story_herflik_task:
   description: >
     Stwórz osobowość oraz aktualny nastrój Herflika.
@@ -8,6 +24,8 @@ story_herflik_task:
   expected_output: >
     Pełny opis osobowości Herflika wraz z jego wewnętrznym monologiem.
   agent: herflik
+  context:
+    - story_buc_task
 
 story_adrian_task:
   description: >
@@ -22,6 +40,7 @@ story_adrian_task:
   agent: adrian
   context:
     - story_herflik_task
+    - story_buc_task
 
 story_kacper_task:
   description: >
@@ -34,6 +53,7 @@ story_kacper_task:
   agent: kacper
   context:
     - story_herflik_task
+    - story_buc_task
     
 
   
@@ -43,7 +63,10 @@ comedy_scene_task:
 
     Zasady:
     - Scena musi być napisana w formie scenariusza, z wyraźnym oznaczeniem imion postaci.
-    - Występujące postacie: Herflik, Adrian, Kacper.
+    - Występujące postacie:
+      * pierwszoplanowe: Herflik, Adrian, Kacper.
+      * drugoplanowe: Buc.
+    - Buc swój styl zachowania i wywiera presję na Herfliku. Lubi przy okazji opowiedzieć historyjkę.
     - Herflik zachowuje formalność i wywiera presję na zespół oraz jest bardzo poważny, 
       ma bardzo cięty język, balansuje na granicy prawa pracy. 
       Lubi zapraszać na spotkania twarzą w twarz.
